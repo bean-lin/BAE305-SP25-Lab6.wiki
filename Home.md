@@ -8,7 +8,7 @@
 
 # Lab Summary
 
-Fill out about wiring microcontrollers, experimenting with PWM and code, and how delays impacted refresh rate. Also include something about specifically photoresistors and if/else statements.
+
 
 # Methods/Tests: 
 
@@ -16,16 +16,12 @@ _Objective: Familiarize yourself with the Arduino IDE and Red Board (Arduino UNO
 
 This lab will require the following equipment:
 
-* A 330Ω resistor
-* An oscilloscope
-* A Computer running Arduino IDE
-* SparkFun Inventor’s kit including:
-    * RedBoard
-    * Photoresistor
-    * An LED
-    * A 10 kΩ potentiometers
-    * A momentary button
-    * Resistors: 10 kΩ
+*	A Computer running Arduino IDE
+*	SparkFun Inventor’s kit
+> *	RedBoard
+> *	Ultrasonic sensor
+> *	Two motors
+> *	Motor Driver
 
 ## Part 1: 
 
