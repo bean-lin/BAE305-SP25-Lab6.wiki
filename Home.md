@@ -85,4 +85,6 @@ While the returned values are down to the 0.01cm value, the minimum measurable d
 
 What is the minimum speed number for the motors to move forward?
 
+From our tests, we were able to move both motors until speed < 50. Then, we were only able to move one of the two motors. We continued to be able to use this motor until speed < 25.
+
 # Conclusion: 
