@@ -1,5 +1,5 @@
 
-# Lab Report 6
+# Lab Report 6: Sensing and Mobility
 
 * Benjamin Lin
 * Avis Chen
@@ -28,94 +28,46 @@ This lab will require the following equipment:
 
 ### Step 1) 
 
-For our initial circuit, we will utilize several base codes from ArduinoIDE to control an LED and read analog pinouts.
+Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
 
-```c++
+### Step 2)
+ 
+Connect the RedBoard to the computer and start the Arduino IDE on the computer. 
 
-// the setup function runs once when you press reset or power the board
-void setup() {
-  // initialize digital pin LED_BUILTIN as an output.
-  pinMode(LED_BUILTIN, OUTPUT);
-}
+### Step 3) 
 
-// the loop function runs over and over again forever
-void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(1000);                       // wait for a second
-  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
-  delay(1000);                       // wait for a second
-}
-```
+Program an algorithm to read the distance from the sensor and send the value over serial communications. You can use the instructions in https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 for guidance.
 
-Make initial circuit diagram
+### Step 4) 
+
+Use the ruler provided to test your algorithm.
+a.	What is the resolution of this sensing system?
+b.	Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
+
+
 
 ## Part 2: 
 
-For this step, we will append the following code to our code from Step 1. The final code that our group uses will be shown in the results section.
+### Step 1) 
 
-```c++
-// the setup routine runs once when you press reset:
-void setup() {
-  // initialize serial communication at 9600 bits per second:
-  Serial.begin(9600);
-}
+Move the ultrasonic sensor connections on the RedBoard to pins 7 and 6. Connect the RedBoard, the Motor Driver, and the Motors as shown in Figure 3 (you do not need to include the sliding switch circuit). 
 
-// the loop routine runs over and over again forever:
-void loop() {
-  // read the input on analog pin 0:
-  int sensorValue = analogRead(A0);
-  // print out the value you read:
-  Serial.println(sensorValue);
-  delay(1);        // delay in between reads for stability
-}
-```
+### Step 2)
+ 
+Write a program to control the movement of both motors. You can use the code shown in https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-5b-remote-controlled-robot for guidance.
 
-Make appended circuit diagram, include code
+### Step 3)
+ 
+Insert commands via serial port to move both motors at 3 different speeds (slow, medium, fast). Document all code.
+Questions: What is the minimum speed number for the motors to move forward?
 
-![]()
+### Step 4) 
 
-_Figure 1:_
+Test the program by making the motors move as if the robot were turning right, turning left, and going backward at any speed.
 
+### Step 5) 
 
-
-## Part 3:
-
-Make another appended diagram, include code
-
-In part 3 the following modifications were made to the circuit:
-
-
-In addition, the code from part 2 was modified to toggle the LED on or off depending on the lighting conditions monitored by the photoresistor. If the photoresistor was in a dark environment (low voltage at pin 0, high resistance) the LED would be turned on. Otherwise, it would not be powered. See the code block below for the exact implementation.
-
-```c++
-  // read the input on analog pin 0:
-  int sensorValue = analogRead(A0);
-  // print out the value you read:
-  Serial.println(sensorValue);
-  delay(1);  // delay in between reads for stability
-  
-  // Turns on the LED only when it is dark
-  if (sensorValue < 750)
-    digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
-  else
-    digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
-```
-
-
-## Part 4:
-
-Final circuit diagram, code, and explain PWM
-
-Returning to the potentiometer circuit from part 2, we 
-
-Since the range of possible pin readings (0-1023, 1 byte and 2 bits) was much larger than the range of valid PWM values (0-255, 1 byte), we scaled down the pin reading with a map to avoid overflow. 
-
-```c++
-  // Illuminates the LED based on the (scaled) sensor input
-  sensorValue = map(sensorValue, 0, 1023, 0, 255);
-  analogWrite(6, sensorValue);
-```
-
+Include the code from the distance sensor to make the motors stop when the distance measured is less than 10cm. Demonstrate your code to the instructor.
 
 # Results: 
 
