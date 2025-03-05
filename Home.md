@@ -77,7 +77,7 @@ The system outputs distance in centimeter units to the second decimal point. Thu
 
 b.	Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
 
-While the returned values are down to the 0.1mm value, the minimum measurable distance is ~1mm. This depends on how far away the object of focus is. We were unable to measure under 3cm and the precision scales with distance.
+While the returned values are down to the 0.01cm value, the minimum measurable distance is ~0.1cm. This depends on how far away the object of focus is. We were unable to measure under 2.5cm and the precision scales with distance.
 
 # Discussion: 
 
