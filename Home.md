@@ -41,10 +41,6 @@ Program an algorithm to read the distance from the sensor and send the value ove
 ### Step 4) 
 
 Use the ruler provided to test your algorithm.
-a.	What is the resolution of this sensing system?
-b.	Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
-
-
 
 ## Part 2: 
 
@@ -73,37 +69,15 @@ Include the code from the distance sensor to make the motors stop when the dista
 
 ## Section 1: 
 
-### Resistor Values
-_Table 1. Real Values of the Resistors as Measured with DMM_
-| Resistor Nominal Value (Ω) | Measured Value (Ω) | In tolerance? (+-5%) |
-| :-----: | :-----: | :-----: |
-| 330 | 325.2 | Y |
-| 10,000 | 10,050 | Y |
-
 ### Part 1
 
-In the initial setup of the lab, we used the blink code from Arduino IDE listed in the methods section. Then, we adjusted the code manually to make less delay between blinks. We continued to lower this code until our delay value was 10ms. The shortest delay code edited is copied below.
+a.	What is the resolution of this sensing system?
 
-```c++
-  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(10);                       // wait for a second
-  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
-  delay(10);                       // wait for a second
-```
+The system outputs distance in centimeter units to the second decimal point. Thus the resolution is to the 0.01cm or 0.1mm value.
 
-### Part 2
+b.	Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
 
-Added potentiometer
-
-### Part 3
-
-For this section, the minimum analog value that we measured was 258, and the maximum 930
-
-Using this, we constructed an if-else statement to only turn on the LED when the light was below a certain point. We set this value to be 500 so it would reliably trigger the LED on when photoresistor is obscured from the lights, but turn off when ambient light is sensed. For context, this sensitivity value would reliably activate the LED when casting a shadow using cupped hands 1 foot above the sensor.
-
-### Part 4
-
-For this final section, we adapted a PWM to supply the LED with power and read the duty cycle and period with an oscilloscope. At a middle light, our period cycle was 1.02ms and our duty cycle was 40% with an "ON" time of 0.404ms or 404us.
+While the returned values are down to the 0.1mm value, the minimum measurable distance is ~1mm. This depends on how far away the object of focus is. We were unable to measure under 3cm and the precision scales with distance.
 
 # Discussion: 
 
