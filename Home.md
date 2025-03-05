@@ -18,10 +18,10 @@ This lab will require the following equipment:
 
 *	A Computer running Arduino IDE
 *	SparkFun Inventor’s kit
-> *	RedBoard
-> *	Ultrasonic sensor
-> *	Two motors
-> *	Motor Driver
+*	RedBoard
+*	Ultrasonic sensor
+*	Two motors
+*	Motor Driver
 
 ## Part 1: 
 
