@@ -36,11 +36,46 @@ Connect the RedBoard to the computer and start the Arduino IDE on the computer.
 
 ### Step 3) 
 
-Program an algorithm to read the distance from the sensor and send the value over serial communications. You can use the instructions in https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 for guidance.
+Write code in Arduino IDE to operate the sonic sensor. The loop should project a sound out from the speaker, wait, and record the time it takes for the echo to be received by the sonic sensor. Use this time and the speed of sound (c = 343 m/s) to assess the distance between the sensor and the nearest object. Arduino has provided some [example code](https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1) on their website that may be helpful to reference, additionally embedded below for convenience. If the trig and echo pins are wired to pins 9 and 10 nothing will need to be altered and the code can be copied in its entirety.
 
+``` c++
+/*
+ * HC-SR04 example sketch
+ *
+ * https://create.arduino.cc/projecthub/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-036380
+ *
+ * by Isaac100
+ */
+
+const int trigPin = 9;
+const int echoPin = 10;
+
+float duration, distance;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = (duration*.0343)/2;
+  Serial.print("Distance: ");
+  Serial.println(distance);
+  delay(100);
+}
+
+```
 ### Step 4) 
 
-Use the ruler provided to test your algorithm.
+Use a ruler to test your algorithm. Take note of the resolution of the sensor (how many significant figures does it report and in what units) as well as how precise the sensor is at various distances (what is the smallest measurable change in distance). Does moving the object by 1 millimeter always output a change of 1 mm in the Arduino terminal?
 
 ## Part 2: 
 
@@ -77,7 +112,7 @@ The system outputs distance in centimeter units to the second decimal point. Thu
 
 b.	Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
 
-While the returned values are down to the 0.01cm value, the minimum measurable distance is ~0.1cm. This depends on how far away the object of focus is. We were unable to measure under 2.5cm and the precision scales with distance.
+While the returned values are down to the 0.01cm value, the minimum measurable distance is ~0.1cm. This depends on how far away the object of focus is. We were unable to measure under 2.5cm and the precision scales with distance. Beyond 10cm the precision of the sensor was reduced such that the measured value only changed in steps of ~0.7cm. 
 
 # Discussion: 
 
