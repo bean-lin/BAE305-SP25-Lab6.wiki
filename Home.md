@@ -20,7 +20,7 @@ This lab will require the following equipment:
 *	SparkFun Inventor’s kit
 *	RedBoard
 *	Ultrasonic sensor
-*	Two motors
+*	Two servo motors
 *	Motor Driver
 
 ## Part 1: 
@@ -28,7 +28,11 @@ This lab will require the following equipment:
 
 ### Step 1) 
 
-Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
+Connect the ultrasonic sensor HC-SR04 as shown in Figure 1.
+
+![](https://github.com/bean-lin/BAE305-SP25-Lab6/blob/main/SIK_Circuit_3B_Distance_Sensor_bb_Fritzing_Cropped.jpg)
+
+_Figure 1. Wiring diagram for basic sonic sensor operation. Retrieved from [https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v41/circuit-3b-distance-sensor](https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v41/circuit-3b-distance-sensor)._
 
 ### Step 2)
  
@@ -81,7 +85,11 @@ Use a ruler to test your algorithm. Take note of the resolution of the sensor (h
 
 ### Step 1) 
 
-Move the ultrasonic sensor connections on the RedBoard to pins 7 and 6. Connect the RedBoard, the Motor Driver, and the Motors as shown in Figure 3 (you do not need to include the sliding switch circuit). 
+Move the ultrasonic sensor connections on the RedBoard to pins 7 and 6. Connect the RedBoard, the Motor Driver, and the Motors as shown in Figure 2. The ultrasonic sensor will replace the switch that is shown in the diagram. 
+
+![](https://github.com/bean-lin/BAE305-SP25-Lab6/blob/main/SIK_Circuit_5B_Remote-Controlled_Robot_bb_Fritzing.jpg)
+
+_Figure 1. Wiring diagram for basic motor control and operation. Retrieved from [https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v41/circuit-5b-remote-controlled-robot](https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v41/circuit-5b-remote-controlled-robot)._
 
 ### Step 2)
  
@@ -90,7 +98,7 @@ Write a program to control the movement of both motors. You can use the code sho
 ### Step 3)
  
 Insert commands via serial port to move both motors at 3 different speeds (slow, medium, fast). Document all code.
-Questions: What is the minimum speed number for the motors to move forward?
+Test progressively slower speeds until the motors fail to spin. Is this speed the same for both motors?
 
 ### Step 4) 
 
