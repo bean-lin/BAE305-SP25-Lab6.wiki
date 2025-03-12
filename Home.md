@@ -8,7 +8,7 @@
 
 # Lab Summary
 
-
+In this lab we familiarized ourselves with the wiring, coding, and operating conditions of sonic sensors and motors. Using Arduino IDE we constructed a program that drove two motors in a user-prompted direction (forwards, backwards, turning left, or turning right) and speed for a specified distance, halting if an object was detected within 10cm. While experimenting with the operating conditions of this program, we discovered that the sonic sensor failed to operate within 3cm of an object, the servo motors were inconsistent at a PWM duty cycle below 50 (out of 255, ~20%), and each motor became completely inoperable at different speeds between 25 and 50 (10-20% duty cycle). 
 
 # Methods/Tests: 
 
