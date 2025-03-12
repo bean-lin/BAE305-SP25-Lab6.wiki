@@ -116,11 +116,11 @@ Include the code from the distance sensor to make the motors stop when the dista
 
 a.	What is the resolution of this sensing system?
 
-The system outputs distance in centimeter units to the second decimal point. Thus the resolution is to the 0.01cm or 0.1mm value.
+The program outputs a distance in centimeters with two decimals. Thus the resolution goes to values of 0.01cm or 0.1mm.
 
 b.	Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
 
-While the returned values are down to the 0.01cm value, the minimum measurable distance is ~0.1cm. This depends on how far away the object of focus is. We were unable to measure under 2.5cm and the precision scales with distance. Beyond 10cm the precision of the sensor was reduced such that the measured value only changed in steps of ~0.7cm. 
+While the returned values are displayed down to the 0.01cm value, the smallest minimum measurable distance was approximately 0.1cm, measured when the object was close (between 3 and 5 cm). Measurements within 3cm were unstable (bringing the object closer reported an increase in distance up to inf) and precision reduced as the object was moved further away. Beyond 10cm the precision of the sensor was reduced such that the measured value only changed in steps of ~0.7cm. 
 
 # Discussion: 
 
@@ -128,6 +128,8 @@ While the returned values are down to the 0.01cm value, the minimum measurable d
 
 What is the minimum speed number for the motors to move forward?
 
-From our tests, we were able to move both motors until speed < 50. Then, we were only able to move one of the two motors. We continued to be able to use this motor until speed < 25.
+From our tests, we were able to move both motors consistently until the speed (aka PWM duty cycle) was reduced below 50. From then on, we were only able to move one of the two motors. At a duty cycle of 25, neither motor was able to start or move. 
+
+Later in the lab, after this testing, the right motor failed to start when turning left on the slowest setting even though it had done so properly earlier. This behavior resolved after tapping the offending motor on the lab bench, demonstrating the power of percussive maintenance and (arguably more importantly) the inherent unpredictability of our components. When moving forwards to our final project, it will be good practice to slightly oversize our components to tolerate slight variations in each part's performance.
 
 # Conclusion: 
