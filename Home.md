@@ -108,6 +108,7 @@ Test the program by making the motors move as if the robot were turning right, t
 
 Include the code from the distance sensor to make the motors stop when the distance measured is less than 10cm. Demonstrate your code to the instructor.
 
+
 # Results: 
 
 ## Section 1: 
@@ -116,19 +117,85 @@ Include the code from the distance sensor to make the motors stop when the dista
 
 a.	What is the resolution of this sensing system?
 
-The program outputs a distance in centimeters with two decimals. Thus the resolution goes to values of 0.01cm or 0.1mm.
+The program outputs a distance in centimeters with two decimals. Thus, the resolution goes to values of 0.01cm or 0.1mm.
 
 b.	Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
 
 While the returned values are displayed down to the 0.01cm value, the smallest minimum measurable distance was approximately 0.1cm, measured when the object was close (between 3 and 5 cm). Measurements within 3cm were unstable (bringing the object closer reported an increase in distance up to inf) and precision reduced as the object was moved further away. Beyond 10cm the precision of the sensor was reduced such that the measured value only changed in steps of ~0.7cm. 
 
+### Part 2
+
+Modifying the code to halt the motors when an object was within 10cm of the sonic sensor was a multifaceted and complex problem. To highlight our modifications, the complete code for moving forwards is displayed below.
+
+``` c++
+    if (botDirection == "f")                         //if the entered direction is forward
+    {
+      distanceCheck();
+      rightMotor(200/iSpeed * isObstacle);                                //drive the right wheel forward
+      leftMotor(200/iSpeed * isObstacle);                                 //drive the left wheel forward
+      
+      // Drives the motor forward in discrete steps, periodically checking for obstacles
+      for (int i = 0; i < (driveTime * distance.toInt() * iSpeed * isObstacle); i += 100) {
+        delay(10);            //drive the motors for 10 ms 
+        distanceCheck(); // Checks if there is an obstacle within 10 cm. If so, break the loop
+      }
+
+      rightMotor(0);                                  //turn the right motor off
+      leftMotor(0);                                   //turn the left motor off
+    }
+```
+
+The first modification we made was the creation of a new function distanceCheck(). This function runs a copy of the code seen previously in part 1 to determine the distance to an object. If the distance is less then 10cm, a new global variable isObstacle is set to 0. In addition, all necessary variables/pin assignments needed for the function of the sonic sensor were declared outside of the function, refer to the sonic sensor part of the lab for more details. The full code for distanceCheck is displayed below.
+
+``` c++
+void distanceCheck() {
+  // Resets the transmitter to low
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  // Transmits a sonic burst from the transmitter
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // Records the travel time of the sonic burst between the transmitter and the reciever
+  duration = pulseIn(echoPin, HIGH);
+  // Computes distance by comparing to the speed of sound, round trip
+  distanceTo = (duration*.0343)/2;
+
+  // Prints distance to the user's Serial Monitor
+  Serial.print("Distance: ");
+  Serial.println(distanceTo);
+  if (distanceTo < 10)
+    isObstacle = 0;
+  else
+    isObstacle = 1;
+}
+```
+
+The second modification we made was to divide the movement of the motors into multiple small steps. Each step is 10ms in duration (a minor computation time optimization) but would work just as well at a period of 1ms or 100ms instead, provided that the delay was adjusted accordingly. The for loop we added uses the variable isObstacle to break the loop. If not interrupted, the motors will spin for an equivalent amount of time as before the sonic sensor was integrated into the motor circuit. 
+
+The for loop was necessary because--as it was arranged previously with only one delay call timing the motors--the distance would only be checked one time and it was not possible to interrupt the the motors after they had started. Refer to the section of code at the beginning of this section or the snippet below for the exact structure of the for loop.
+
+``` c++
+      // Drives the motor forward in discrete steps, periodically checking for obstacles
+      for (int i = 0; i < (driveTime * distance.toInt() * iSpeed * isObstacle); i += 10) {
+        delay(10);            //drive the motors for 10 ms 
+        distanceCheck(); // Checks if there is an obstacle within 10 cm. If so, break the loop
+      }
+
+      rightMotor(0);                                  //turn the right motor off
+      leftMotor(0);                                   //turn the left motor off
+```
+
+Both of these modifications were repeated for all other movement directions (backwards and turning). 
+
 # Discussion: 
 
 ## Discussion Question:
 
-What is the minimum speed number for the motors to move forward?
+**What is the minimum speed number for the motors to move forward?**
 
-From our tests, we were able to move both motors consistently until the speed (aka PWM duty cycle) was reduced below 50. From then on, we were only able to move one of the two motors. At a duty cycle of 25, neither motor was able to start or move. 
+From our tests, we were able to move both motors consistently until the speed (aka PWM duty cycle on a byte basis) was reduced below 50. From then on, we were only able to move one of the two motors. At a duty cycle of 25, neither motor was able to start or move. 
 
 Later in the lab, after this testing, the right motor failed to start when turning left on the slowest setting even though it had done so properly earlier. This behavior resolved after tapping the offending motor on the lab bench, demonstrating the power of percussive maintenance and (arguably more importantly) the inherent unpredictability of our components. When moving forwards to our final project, it will be good practice to slightly oversize our components to tolerate slight variations in each part's performance.
 
