@@ -36,11 +36,11 @@ _Figure 1. Wiring diagram for basic sonic sensor operation. Retrieved from [http
 
 ### Step 2)
  
-Connect the RedBoard to the computer and start the Arduino IDE on the computer. 
+Connect the RedBoard to the computer and start the Arduino IDE on the computer. If using USB, ensure that the correct COM port is selected under Tools > Port.
 
 ### Step 3) 
 
-Write code in Arduino IDE to operate the sonic sensor. The loop should project a sound out from the speaker, wait, and record the time it takes for the echo to be received by the sonic sensor. Use this time and the speed of sound (c = 343 m/s) to assess the distance between the sensor and the nearest object. Arduino has provided some [example code](https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1) on their website that may be helpful to reference, additionally embedded below for convenience. If the trig and echo pins are wired to pins 9 and 10 nothing will need to be altered and the code can be copied in its entirety.
+Write code in Arduino IDE to operate the sonic sensor. The loop should project an ultrasonic sound out from the speaker, wait, and record the time it takes for the echo to be received by the sonic sensor. Use this time and the speed of sound (c = 343 m/s) to assess the distance between the sensor and the nearest object. Arduino has provided some [example code](https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1) on their website that may be helpful to reference, additionally embedded below for convenience. If the trig and echo pins are wired to pins 9 and 10 nothing will need to be altered and the code can be copied in its entirety.
 
 ``` c++
 /*
