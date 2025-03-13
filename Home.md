@@ -200,3 +200,8 @@ From our tests, we were able to move both motors consistently until the speed (a
 Later in the lab, after this testing, the right motor failed to start when turning left on the slowest setting even though it had done so properly earlier. This behavior resolved after tapping the offending motor on the lab bench, demonstrating the power of percussive maintenance and (arguably more importantly) the inherent unpredictability of our components. When moving forwards to our final project, it will be good practice to slightly oversize our components to tolerate slight variations in each part's performance.
 
 # Conclusion: 
+In this lab, we successfully integrated the ultrasonic sensor and motor control system both independently and in tandem. For the ultrasonic sensor, we evaluated its performance, determining an effective range of greater than 3 cm, with accuracy decreasing as distance increased. We also noted that the sensor reported distances with a resolution of 0.01 cm.
+
+For the motor control system, we developed code to enable movement in four directions: forward, backward, left, and right. We found that a PWM duty cycle above 20% (speed > 50 out of 255) was necessary for consistent operation. Additionally, we observed a direct relationship between PWM value and motor speed.
+
+By integrating both systems, we enabled the motors to automatically stop movement when an obstacle was detected within 10 cm. This implementation exemplifies ways to use sensors for distance measurement and apply motor control logic to create a responsive system. Going forward, these systems will be valuable for future projects requiring knowledge of component controlling and measuring.
